@@ -1,6 +1,6 @@
 # LaBDF plugins for Claude Code
 
-Two Claude Code tools for long unattended runs: a free quota status line, and a paid guard that blocks hidden headless Claude calls and destructive commands.
+Claude Code tools for long unattended runs: a free quota status line, a free guard against hidden Claude calls, and a paid kit with the full guard that blocks hidden headless Claude calls and destructive commands.
 
 Paid kit: 9 € ([jump to it](#quota-saver-kit-paid-9-))
 
@@ -26,10 +26,19 @@ Restart Claude Code. Needs Python 3. Thresholds: env vars `QSK_WARN` and `QSK_ST
 ### Uninstall
 `/plugin uninstall quota-bar@labdf`, then remove the `statusLine` entry from `~/.claude/settings.json`.
 
-## Quota Saver Kit (paid, 9 €)
-For people who leave Claude Code working for hours. Everything in quota-bar, plus:
+## guard-lite (free)
+A hook that refuses hidden Claude calls: a tool command that runs the Claude CLI in print mode spends your
+quota without showing up in your chat. guard-lite blocks it and tells Claude why.
 
-- **a guard before every command:** it blocks hidden `claude -p` calls that spend quota in the background, `rm -rf ~`, and killing processes you protect, and lets normal commands through;
+```
+/plugin install guard-lite@labdf
+```
+Restart Claude Code. Needs Python 3. Allow one call on purpose with `QSK_LLM_OK=1` in the command.
+
+## Quota Saver Kit (paid, 9 €)
+For people who leave Claude Code working for hours. Everything in quota-bar and guard-lite, plus:
+
+- **the full guard before every command:** besides hidden Claude calls, it blocks `rm -rf ~` and drive roots, force pushes to main, `git reset --hard` in repos you protect, and killing programs you protect by name (your game, your editor), and lets normal commands through;
 - **a free local model** (Ollama) that reads big logs and files so Claude doesn't spend quota on them;
 - a screenshot shrinker (Windows);
 - autosave of every Claude turn as a local git commit;
@@ -43,4 +52,4 @@ For people who leave Claude Code working for hours. Everything in quota-bar, plu
 **Get it:** https://buy.polar.sh/polar_cl_7SDK55XG4GodfteoQVUXcdM0Xse8rGWFHQcT20SNmuJ
 If the kit doesn't work on your setup and I can't fix it, you get a full refund within 14 days.
 
-quota-bar: MIT license (see LICENSE). Quota Saver Kit: proprietary license (use on your own machines, personal or commercial; no resale or sharing), see LICENSE.txt in the zip. Independent project, not made or endorsed by Anthropic.
+quota-bar and guard-lite: MIT license (see LICENSE). Quota Saver Kit: proprietary license (use on your own machines, personal or commercial; no resale or sharing), see LICENSE.txt in the zip. Independent project, not made or endorsed by Anthropic.
