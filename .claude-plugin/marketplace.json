@@ -1,8 +1,23 @@
 {
   "name": "labdf",
-  "owner": { "name": "LaBDF" },
-  "metadata": { "description": "LaBDF tools for Claude Code: see your quota before you hit the limit." },
+  "owner": {
+    "name": "LaBDF"
+  },
+  "metadata": {
+    "description": "LaBDF tools for Claude Code: see your quota, and stop hidden quota spend."
+  },
   "plugins": [
-    { "name": "quota-bar", "source": "./plugins/quota-bar", "description": "Free: 5-hour and 7-day quota in your status line, warning at 80 %, STOP at 95 %.", "version": "1.0.0" }
+    {
+      "name": "quota-bar",
+      "source": "./plugins/quota-bar",
+      "description": "Free: 5-hour and 7-day quota in your status line, warning at 80 %, STOP at 95 %.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "guard-lite",
+      "source": "./plugins/guard-lite",
+      "description": "Free: blocks hidden Claude calls (print mode started from a tool command) that spend your quota without showing in your chat.",
+      "version": "1.0.0"
+    }
   ]
 }
