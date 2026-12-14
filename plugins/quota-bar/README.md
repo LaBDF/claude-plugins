@@ -12,9 +12,14 @@ Restart Claude Code. Needs Python 3.
 
 Thresholds: env vars `QSK_WARN` and `QSK_STOP` (default 80 and 95).
 
-## Want to spend less quota, not just see it?
-**Quota Saver** (paid) adds: a free local model that reads big logs instead of Claude, a screenshot shrinker
-(about a third fewer tokens per image), a guard against hidden quota spend and destructive commands, autosave of
-every turn, and an overnight-run template. Coming soon: watch this repo (Watch > Custom > Releases) to get told.
+## Want more than a bar?
+quota-bar only shows your quota. The paid **Quota Saver Kit** (9 EUR, one-time) adds what it takes to spend less
+of it and to leave Claude running unattended:
+- a guard that blocks hidden quota spend (`claude -p` started by a tool), `rm -rf ~`, and force pushes to main;
+- a free local model (Ollama) that reads big logs so Claude does not;
+- autosave of every turn as a local git commit, an overnight-run template, and 89 tests you can run yourself.
+
+Details and refund policy: https://buy.polar.sh/polar_cl_FN2zFL5KhuKcJdfygQgS253h2OkZ3CrQPM8Xi3O8ERv
+(Same author; the bar stays free and MIT.)
 
 MIT license. Independent project, not made or endorsed by Anthropic.
