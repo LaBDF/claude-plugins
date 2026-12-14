@@ -20,8 +20,16 @@ Restart Claude Code. Needs Python 3. Thresholds: env vars `QSK_WARN` and `QSK_ST
 ### Uninstall
 `/plugin uninstall quota-bar@labdf`, then remove the `statusLine` entry from `~/.claude/settings.json`.
 
-## Quota Saver (paid, coming soon)
-A local model that reads big logs instead of Claude, a screenshot shrinker, a guard against hidden quota spend and
-destructive commands, autosave of every turn, and an overnight-run template.
+## Quota Saver Kit (paid, 9 €)
+Everything in quota-bar, plus:
+- a free local model (Ollama) that reads big logs and files so Claude doesn't spend quota on them;
+- a screenshot shrinker (Windows);
+- a guard against hidden quota spend and destructive commands;
+- autosave of every Claude turn as a local git commit;
+- quota rules for your CLAUDE.md and an overnight-run template;
+- a guided installer, an uninstaller and 89 automated tests.
+
+**Get it:** https://buy.polar.sh/polar_cl_FN2zFL5KhuKcJdfygQgS253h2OkZ3CrQPM8Xi3O8ERv
+If the kit doesn't work on your setup and I can't fix it, you get a full refund within 14 days.
 
 MIT license. Independent project, not made or endorsed by Anthropic.
