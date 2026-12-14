@@ -1,0 +1,1 @@
+{ "name": "quota-bar", "version": "1.0.0", "description": "5-hour and 7-day quota in your Claude Code status line, warning at 80 %, STOP at 95 %.", "author": { "name": "LaBDF" }, "license": "MIT", "keywords": ["quota", "statusline", "usage"] }

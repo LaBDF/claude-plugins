@@ -1,0 +1,8 @@
+{
+  "name": "labdf",
+  "owner": { "name": "LaBDF" },
+  "metadata": { "description": "LaBDF tools for Claude Code: see your quota before you hit the limit." },
+  "plugins": [
+    { "name": "quota-bar", "source": "./plugins/quota-bar", "description": "Free: 5-hour and 7-day quota in your status line, warning at 80 %, STOP at 95 %.", "version": "1.0.0" }
+  ]
+}
