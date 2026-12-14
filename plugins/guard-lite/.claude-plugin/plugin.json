@@ -1,0 +1,1 @@
+{ "name": "guard-lite", "version": "1.0.0", "description": "Blocks hidden Claude calls (claude -p / --print started from a tool command) that spend your quota without showing in your chat.", "author": { "name": "LaBDF" }, "license": "MIT", "keywords": ["quota", "hooks", "guard", "safety"] }
