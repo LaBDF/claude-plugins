@@ -43,7 +43,7 @@ For people who leave Claude Code working for hours. Everything in quota-bar and 
 - a screenshot shrinker (Windows);
 - autosave of every Claude turn as a local git commit;
 - quota rules for your CLAUDE.md and an overnight-run template;
-- a guided installer, an uninstaller and 89 automated tests.
+- a guided installer, an uninstaller and 93 automated tests.
 
 ![The guard blocks rm -rf, a hidden claude -p call and taskkill on a protected game, and allows git status](images/quota-saver-2.png)
 
