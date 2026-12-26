@@ -36,6 +36,6 @@ def build(d):
 if __name__ == "__main__":
     try:
         sys.stdout.reconfigure(encoding="utf-8")
-        print(build(json.load(sys.stdin)))
+        print(build(json.loads(sys.stdin.buffer.read())))
     except Exception:
         print("Claude")

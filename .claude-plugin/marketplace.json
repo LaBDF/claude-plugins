@@ -11,7 +11,7 @@
       "name": "quota-bar",
       "source": "./plugins/quota-bar",
       "description": "Free: 5-hour and 7-day quota in your status line, warning at 80 %, STOP at 95 %.",
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     {
       "name": "guard-lite",

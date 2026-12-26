@@ -54,7 +54,7 @@ For people who leave Claude Code working for hours. Everything in quota-bar and 
 - a free local model (Ollama) that can read big logs and files for Claude;
 - a screenshot shrinker (Windows);
 - quota rules for your CLAUDE.md and an overnight-run template;
-- a guided installer, an uninstaller and 103 automated tests.
+- a guided installer, an uninstaller and 244 automated tests.
 
 No promised saving: run quota-audit first to see what weighs in your own usage. The guard is not a security sandbox.
 
