@@ -6,6 +6,16 @@ Paid kit: 9 € ([jump to it](#quota-saver-kit-paid-9-))
 
 ![Quota bar in the Claude Code status line: 42 %, then ! at 84 %, then STOP at 96 %](images/quota-saver-1.png)
 
+## quota-audit (free)
+Where did my quota go? Reads the session logs already on your computer and shows what weighed most: long conversations,
+big results, images, files read twice. Offline and read-only; the figures are estimates.
+
+```
+/plugin marketplace add LaBDF/claude-plugins
+/plugin install quota-audit@labdf
+```
+Restart Claude Code, then type `/quota-audit:quota-audit`. Needs Python 3; tested on Windows only so far. [Example report and details](plugins/quota-audit/README.md)
+
 ## quota-bar (free)
 Your Claude Code quota, always visible in the status line:
 
@@ -31,18 +41,10 @@ A hook that refuses hidden Claude calls: a tool command that runs the Claude CLI
 quota without showing up in your chat. guard-lite blocks it and tells Claude why.
 
 ```
+/plugin marketplace add LaBDF/claude-plugins
 /plugin install guard-lite@labdf
 ```
 Restart Claude Code. Needs Python 3. Allow one call on purpose with `QSK_LLM_OK=1` in the command.
-
-## quota-audit (free)
-Where did my quota go? Reads the session logs already on your computer and shows what weighed most: long conversations,
-big results, images, files read twice. Offline and read-only; the figures are estimates.
-
-```
-/plugin install quota-audit@labdf
-```
-Restart Claude Code, then type `/quota-audit:quota-audit`. [Details](plugins/quota-audit/README.md)
 
 ## Quota Saver Kit (paid, 9 €)
 For people who leave Claude Code working for hours. Everything in quota-bar and guard-lite, plus:

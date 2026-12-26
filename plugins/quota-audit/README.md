@@ -3,12 +3,32 @@
 Where did my Claude Code quota go? One command reads the session logs already on your computer and shows what weighed
 most: re-reading a long conversation, big tool results, images, or the same file read twice.
 
+## Example
+Part of a real report (one PC, 30 days):
+
+```
+   55.9 %  reading the same conversation again at every request
+   25.8 %  new content entering the conversation
+   18.0 %  what Claude writes
+    0.3 %  other input
+
+Tool results caused about 11.4 % of the total. Inside that:
+    1.0 %  235 big text results (over 5000 tokens each)
+    0.6 %  522 results with images
+    0.0 %  4 files read again, unchanged
+
+What to do first:
+  - Long conversations cost you most: use /clear when you change topic. Free, no tool needed.
+```
+Your shares may be very different.
+
 ## Install
 ```
 /plugin marketplace add LaBDF/claude-plugins
 /plugin install quota-audit@labdf
 ```
 Restart Claude Code, then type `/quota-audit:quota-audit` (or `/quota-audit:quota-audit 30` for 30 days). Needs Python 3.
+Tested on Windows only so far; if it breaks on macOS or Linux, please open an issue.
 
 Without the plugin: download `audit.py` and run `python audit.py`. It is one file with no dependencies.
 
