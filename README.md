@@ -1,6 +1,6 @@
 # LaBDF plugins for Claude Code
 
-Claude Code tools for long unattended runs: a free quota status line, a free guard against hidden Claude calls, and a paid kit with the full guard that blocks hidden headless Claude calls and destructive commands.
+Claude Code tools for long unattended runs: a free quota status line, a free report of where your quota went, a free guard against hidden Claude calls, and a paid kit with the full guard that blocks hidden headless Claude calls and destructive commands.
 
 Paid kit: 9 € ([jump to it](#quota-saver-kit-paid-9-))
 
@@ -35,15 +35,26 @@ quota without showing up in your chat. guard-lite blocks it and tells Claude why
 ```
 Restart Claude Code. Needs Python 3. Allow one call on purpose with `QSK_LLM_OK=1` in the command.
 
+## quota-audit (free)
+Where did my quota go? Reads the session logs already on your computer and shows what weighed most: long conversations,
+big results, images, files read twice. Offline and read-only; the figures are estimates.
+
+```
+/plugin install quota-audit@labdf
+```
+Restart Claude Code, then type `/quota-audit:quota-audit`. [Details](plugins/quota-audit/README.md)
+
 ## Quota Saver Kit (paid, 9 €)
 For people who leave Claude Code working for hours. Everything in quota-bar and guard-lite, plus:
 
 - **the full guard before every command:** besides hidden Claude calls, it blocks `rm -rf ~` and drive roots, force pushes to main, `git reset --hard` in repos you protect, and killing programs you protect by name (your game, your editor), and lets normal commands through;
-- **a free local model** (Ollama) that reads big logs and files so Claude doesn't spend quota on them;
+- **autosave** of every Claude turn as a local git commit, in the projects you choose;
+- a free local model (Ollama) that can read big logs and files for Claude;
 - a screenshot shrinker (Windows);
-- autosave of every Claude turn as a local git commit;
 - quota rules for your CLAUDE.md and an overnight-run template;
-- a guided installer, an uninstaller and 93 automated tests.
+- a guided installer, an uninstaller and 103 automated tests.
+
+No promised saving: run quota-audit first to see what weighs in your own usage. The guard is not a security sandbox.
 
 ![The guard blocks rm -rf, a hidden claude -p call and taskkill on a protected game, and allows git status](images/quota-saver-2.png)
 
@@ -52,4 +63,4 @@ For people who leave Claude Code working for hours. Everything in quota-bar and 
 **Get it:** https://buy.polar.sh/polar_cl_7SDK55XG4GodfteoQVUXcdM0Xse8rGWFHQcT20SNmuJ
 If the kit doesn't work on your setup and I can't fix it, you get a full refund within 14 days.
 
-quota-bar and guard-lite: MIT license (see LICENSE). Quota Saver Kit: proprietary license (use on your own machines, personal or commercial; no resale or sharing), see LICENSE.txt in the zip. Independent project, not made or endorsed by Anthropic.
+quota-bar, quota-audit and guard-lite: MIT license (see LICENSE). Quota Saver Kit: proprietary license (use on your own machines, personal or commercial; no resale or sharing), see LICENSE.txt in the zip. Independent project, not made or endorsed by Anthropic.

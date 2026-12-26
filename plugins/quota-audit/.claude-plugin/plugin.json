@@ -1,0 +1,15 @@
+{
+  "name": "quota-audit",
+  "version": "1.0.0",
+  "description": "shows where your Claude Code quota went (long chats, big results, images, repeated reads). Offline and read-only.",
+  "author": {
+    "name": "LaBDF"
+  },
+  "license": "MIT",
+  "keywords": [
+    "quota",
+    "usage",
+    "audit",
+    "tokens"
+  ]
+}
