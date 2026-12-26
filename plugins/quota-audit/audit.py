@@ -2,6 +2,7 @@
 
     python audit.py             last 7 days
     python audit.py --days 30   another period
+    python audit.py --share     a short version with no tool or file names, safe to post
     python audit.py --json      raw figures
     python audit.py --split 2026-12-14   before / after that day (you installed or changed something)
 
@@ -20,6 +21,7 @@ import struct
 import sys
 import time
 
+VERSION = "1.1.0"
 READ, OUT, W5M, W1H = 0.1, 5.0, 1.25, 2.0
 BIG = 5000          # tokens: a tool result worth handing to a local model or a search
 CHARS = 4           # rough characters per token
@@ -209,6 +211,23 @@ def report(s, days):
     return "\n".join(out)
 
 
+def share(s, days):
+    """A version to post in public. Built only from the figures named here, so a tool or file name cannot slip in."""
+    if not s["requests"]:
+        return f"No Claude Code activity found in the last {days} days."
+    sh, n = s["shares"], s["sessions"]
+    many = "fewer than 10" if n < 10 else f"about {round(n, -1)}"      # an exact count says more about you than it helps
+    rows = [(sh["read"], "reading the same conversation again"), (sh["write"], "new content entering the conversation"),
+            (sh["output"], "what Claude writes"), (sh["input"], "other input")]
+    inside = [(s["big"]["share"], "big text results"), (s["images"]["share"], "results with images"),
+              (s["repeated"]["share"], "files read again, unchanged")]
+    return "\n".join([f"quota-audit {VERSION}, last {days} days, {many} sessions (estimates)", ""]
+                     + [f"  {float(v):5.1f} %  {t}" for v, t in rows]
+                     + ["", f"Part of the total caused by tool results: {float(s['results']['share']):.1f} %, including"]
+                     + [f"  {float(v):5.1f} %  {t}" for v, t in inside]
+                     + ["", "These are shares of past usage, not savings. No tool, file or project names included."])
+
+
 def compare(old, new, days):
     if not old["requests"] or not new["requests"]:
         return "Not enough activity on both sides of that date to compare."
@@ -253,9 +272,12 @@ def main():
     ap = argparse.ArgumentParser(description="Where did my Claude Code quota go? Offline and read-only.")
     ap.add_argument("--days", type=int, default=7)
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--share", action="store_true", help="short report without tool or file names, to post in public")
     ap.add_argument("--root", default=os.path.join(os.path.expanduser("~"), ".claude", "projects"))
     ap.add_argument("--split", type=day, metavar="YYYY-MM-DD", help="compare the --days before and after this day")
     a = ap.parse_args()
+    if a.share and (a.json or a.split is not None):
+        ap.error("--share cannot be combined with --json or --split")
     span = a.days * 86400
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -264,7 +286,7 @@ def main():
         print(json.dumps(dict(before=old, after=new), indent=1) if a.json else compare(old, new, a.days))
         return
     s = collect(a.root, time.time() - span)
-    print(json.dumps(s, indent=1) if a.json else report(s, a.days))
+    print(json.dumps(s, indent=1) if a.json else share(s, a.days) if a.share else report(s, a.days))
 
 
 if __name__ == "__main__":

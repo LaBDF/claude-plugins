@@ -3,7 +3,7 @@
 A Claude Code hook that stops hidden Claude calls.
 
 When a tool command runs the Claude CLI in print mode (`claude -p "..."` or `claude --print`, also behind
-`npx`, `env` or `sudo`), that call spends your quota and never shows up in your chat. guard-lite refuses the
+`npx`, `env` or `sudo`, or inside `bash -c`), that call spends your quota and never shows up in your chat. guard-lite refuses the
 command and tells Claude why, so it does the work in the session you can see, or asks you.
 
 ## Install
@@ -11,7 +11,7 @@ command and tells Claude why, so it does the work in the session you can see, or
 /plugin marketplace add LaBDF/claude-plugins
 /plugin install guard-lite@labdf
 ```
-Restart Claude Code. Needs Python 3 (`python3` or `python` on your PATH).
+Restart Claude Code. Needs Python 3 (`python3`, `python` or `py` on your PATH; without it the guard cannot run).
 
 ## Allow one call on purpose
 Tell Claude to add `QSK_LLM_OK=1` to the command. guard-lite lets that command through.

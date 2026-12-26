@@ -85,5 +85,20 @@ with tempfile.TemporaryDirectory() as d:
     ok(r.returncode == 0 and "-50 %" in r.stdout, "--split from the command line")
     r = subprocess.run(cmd + ["14/12/2026"], capture_output=True, text=True)
     ok(r.returncode == 2 and "2026-12-14" in r.stderr, "a bad date gets a clear message")
+# --share: nothing personal, whatever the logs hold
+with tempfile.TemporaryDirectory() as d:
+    names = [("t1", "mcp__acme-secret__find", {"file_path": "C:\\Users\\jane\\client-x.log"}), ("t2", "Read", {"file_path": "/home/jane/plan.md"})]
+    with open(os.path.join(d, "s.jsonl"), "w", encoding="utf-8") as f:
+        f.write("\n".join([ask("m1", *names, read=10000, out=100), res("t1", "x" * 40000), res("t2", "private words")]))
+    cmd = [sys.executable, "-I", os.path.join(KIT, "audit.py"), "--root", d, "--days", "365"]
+    full = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8").stdout
+    r = subprocess.run(cmd + ["--share"], capture_output=True, text=True, encoding="utf-8")
+    ok("acme-secret" in full and "client-x.log" in full, "the normal report does show these names")
+    ok(r.returncode == 0 and "66.7 %" in r.stdout and not any(w in r.stdout for w in ("acme", "mcp__", "client-x", "jane", "plan.md", "private", d)),
+       "--share shows figures and none of the names")
+    ok("fewer than 10 sessions" in r.stdout, "--share does not give a small exact session count")
+    ok(subprocess.run(cmd + ["--share", "--json"], capture_output=True).returncode == 2, "--share refuses --json, which holds names")
+with open(os.path.join(KIT, ".claude-plugin", "plugin.json"), encoding="utf-8") as f:
+    ok(json.load(f)["version"] == audit.VERSION, "same version in the script and the plugin")
 print(f"{fails} failure(s)")
 sys.exit(bool(fails))

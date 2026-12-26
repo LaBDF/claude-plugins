@@ -35,12 +35,14 @@ Without the plugin: download `audit.py` and run `python audit.py`. It is one fil
 ```
 python audit.py --days 30             another period
 python audit.py --split 2026-12-14    before and after a day, for example when you installed a tool
+python audit.py --share               short version without tool or file names, to post in public
 python audit.py --json                raw figures
 ```
 
 ## Privacy
 The script is offline and read-only: it sends nothing and writes nothing. It prints tool names, file names (without their
-folder) and sizes, never your messages. Look at the file names before you post a report in public. When you use the
+folder) and sizes, never your messages. To post a result in public, use
+`--share`: it prints percentages, the period and a rounded number of sessions, with no tool, file or project names. When you use the
 slash command, Claude reads the report like any other command output.
 
 ## Limits

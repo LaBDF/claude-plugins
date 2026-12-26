@@ -16,12 +16,15 @@ class Check(unittest.TestCase):
     def test_blocks(self):
         for cmd in [f"{CLI} -p 'sum this'", f"{CLI} --print hi", f"npx {CLI} -p x", f"cat log | {CLI} -p 'x'",
                     f"env A=1 {CLI} -p x", f"FOO=1 {CLI} --model opus -p x", f"/usr/local/bin/{CLI} -p x",
-                    f"git status && {CLI}.exe -p x", f"{CLI} --print=json x", f"sudo {CLI} -p x"]:
+                    f"git status && {CLI}.exe -p x", f"{CLI} --print=json x", f"sudo {CLI} -p x",
+                    f"X=$({CLI} -p hi)", f'bash -lc "cd x && {CLI} -p hi"', f"cmd /c {CLI} -p hi",
+                    f"# don't\n{CLI} -p x", f"({CLI} -p x)"]:
             self.assertIsNotNone(guard_lite.check(cmd), cmd)
 
     def test_allows(self):
         for cmd in ["git status", "ls -p", f"echo {CLI}", f"{CLI} --version", f"{CLI} plugin list",
-                    f"grep -- '{CLI} -p' notes.md", f"QSK_LLM_OK=1 {CLI} -p x", "", "python -p"]:
+                    f"grep -- '{CLI} -p' notes.md", f"QSK_LLM_OK=1 {CLI} -p x", "", "python -p",
+                    f"cat > n.md <<'E'\n{CLI} -p x\nE", f"git commit -m 'about $({CLI} -p x)'"]:
             self.assertIsNone(guard_lite.check(cmd), cmd)
 
     def _run(self, payload):

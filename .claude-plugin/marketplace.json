@@ -17,13 +17,13 @@
       "name": "guard-lite",
       "source": "./plugins/guard-lite",
       "description": "Free: blocks hidden Claude calls (print mode started from a tool command) that spend your quota without showing in your chat.",
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     {
       "name": "quota-audit",
       "source": "./plugins/quota-audit",
       "description": "Free: shows where your Claude Code quota went (long chats, big results, images, repeated reads). Offline and read-only.",
-      "version": "1.0.0"
+      "version": "1.1.0"
     }
   ]
 }
