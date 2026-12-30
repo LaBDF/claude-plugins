@@ -41,9 +41,7 @@ python audit.py --json                raw figures
 
 ## Privacy
 The script is offline and read-only: it sends nothing and writes nothing. It prints tool names, file names (without their
-folder) and sizes, never your messages. To post a result in public, use
-`--share`: it prints percentages, the period and a rounded number of sessions, with no tool, file or project names. When you use the
-slash command, Claude reads the report like any other command output.
+folder) and sizes, never your messages. To post a result in public, run the script yourself with `python audit.py --share`: it prints percentages, the period and a rounded number of sessions, with no tool, file or project names. The slash command `/quota-audit:quota-audit` does **not** use `--share`: its report contains tool and file names, so do not paste it in public. Claude reads the report like any other command output.
 
 ## Limits
 Every figure is an estimate. Anthropic does not publish how the subscription quota is counted, so read the shares, not
